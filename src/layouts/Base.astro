@@ -8,6 +8,8 @@ import '../styles/global.css';
 
 interface Props {
   lang: Lang;
+  /** Address of this page in each language. */
+  paths?: Record<Lang, string>;
   title: string;
   description: string;
   ogAlt?: string;
@@ -15,7 +17,7 @@ interface Props {
   standalone?: boolean;
 }
 
-const { lang, title, description, ogAlt = title, standalone = false } = Astro.props;
+const { lang, paths = homePath, title, description, ogAlt = title, standalone = false } = Astro.props;
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const person = {
   '@context': 'https://schema.org',
@@ -53,7 +55,7 @@ const person = {
         requestAnimationFrame(() => document.documentElement.style.removeProperty('scroll-behavior'));
       });
 
-      // Changing the language: the entrance was already seen, and the first frame is in the same section.
+      // Coming from another page of the site: the entrance was already seen, and the first frame is in the same section.
       addEventListener('pagereveal', (event) => {
         if (!event.viewTransition) return;
         document.documentElement.dataset.fromPage = '';
@@ -70,16 +72,16 @@ const person = {
         <meta name="robots" content="noindex" />
       ) : (
         <>
-          <link rel="canonical" href={absolute(homePath[lang])} />
-          <link rel="alternate" hreflang={htmlLang.en} href={absolute(homePath.en)} />
-          <link rel="alternate" hreflang={htmlLang.pt} href={absolute(homePath.pt)} />
-          <link rel="alternate" hreflang="x-default" href={absolute(homePath.en)} />
+          <link rel="canonical" href={absolute(paths[lang])} />
+          <link rel="alternate" hreflang={htmlLang.en} href={absolute(paths.en)} />
+          <link rel="alternate" hreflang={htmlLang.pt} href={absolute(paths.pt)} />
+          <link rel="alternate" hreflang="x-default" href={absolute(paths.en)} />
           <link rel="sitemap" href="/sitemap-index.xml" />
           <meta property="og:type" content="website" />
           <meta property="og:site_name" content={site.name} />
           <meta property="og:title" content={title} />
           <meta property="og:description" content={description} />
-          <meta property="og:url" content={absolute(homePath[lang])} />
+          <meta property="og:url" content={absolute(paths[lang])} />
           <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
           <meta property="og:image" content={absolute(`/og/${lang}.jpg`)} />
           <meta property="og:image:width" content="1200" />

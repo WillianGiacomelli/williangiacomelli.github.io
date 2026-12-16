@@ -1,0 +1,119 @@
+---
+import type { Fact, Link } from '../content/types';
+
+interface Props {
+  name: string;
+  role: string;
+  period: string;
+  summary: string;
+  links?: Link[];
+  points?: Fact[];
+  stack?: Fact;
+}
+
+const { name, role, period, summary, links = [], points = [], stack } = Astro.props;
+---
+
+<article>
+  <header>
+    <h3>{name} <span>| {role}</span></h3>
+    <p class="period">{period}</p>
+  </header>
+  {
+    links.length > 0 && (
+      <p class="links">
+        {links.map(({ label, href }) => (
+          <a href={href}>{label}</a>
+        ))}
+      </p>
+    )
+  }
+  <p class="summary">{summary}</p>
+  {
+    points.length > 0 && (
+      <ul>
+        {points.map(({ label, text }) => (
+          <li>
+            <strong>{label}:</strong> {text}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {stack && <p class="stack"><strong>{stack.label}:</strong> {stack.text}</p>}
+</article>
+
+<style>
+  article + article {
+    margin-top: 1.15em;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1em;
+  }
+
+  h3 {
+    font: 600 1.1em/1.45 var(--sans);
+    letter-spacing: -0.01em;
+  }
+
+  h3 span {
+    font-weight: 400;
+  }
+
+  .period {
+    color: var(--muted);
+    font-size: 0.93em;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1em;
+    color: var(--accent);
+  }
+
+  .links a:hover {
+    text-decoration: underline;
+  }
+
+  ul {
+    margin: 0.3em 0;
+    padding-left: 1.4em;
+    list-style: disc;
+  }
+
+  /* No positioning here: the PDF would store these lines after the rest, and résumé readers follow that order. */
+  li {
+    margin-top: 0.22em;
+    break-inside: avoid;
+  }
+
+  li::marker {
+    color: var(--accent);
+  }
+
+  /* An entry never starts at the end of a page without its first point. */
+  header,
+  .links,
+  .summary,
+  li:first-child {
+    break-after: avoid;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  .stack {
+    color: var(--muted);
+  }
+
+  .stack strong {
+    color: var(--text);
+  }
+</style>

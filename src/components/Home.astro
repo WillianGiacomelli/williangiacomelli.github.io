@@ -21,10 +21,9 @@ const { meta, nav, hero, about, experience, skills, method, projects, contact, f
 ---
 
 <Base {lang} title={meta.title} description={meta.description} ogAlt={meta.ogAlt}>
-  <a class="skip" href="#main">{nav.skip}</a>
   <Header {lang} {nav} />
   <main id="main">
-    <Hero {hero} />
+    <Hero {lang} {hero} />
     <About {about} />
     <Experience {lang} {experience} />
     <Skills {skills} />
@@ -34,22 +33,3 @@ const { meta, nav, hero, about, experience, skills, method, projects, contact, f
   </main>
   <Footer {footer} role={hero.role} email={hero.email} company={experience.jobs.find(({ id }) => id === 'kedalion')?.link} />
 </Base>
-
-<style>
-  .skip {
-    position: fixed;
-    top: 10px;
-    left: 10px;
-    z-index: 30;
-    padding: 12px 18px;
-    border-radius: 99px;
-    background: var(--text);
-    color: var(--bg);
-    font-weight: 600;
-    transform: translateY(-80px);
-  }
-
-  .skip:focus {
-    transform: none;
-  }
-</style>

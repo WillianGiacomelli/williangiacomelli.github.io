@@ -1,0 +1,133 @@
+---
+import { focusIds, pdfPath, resumePath, resumes } from '../content/resume';
+import type { Lang } from '../site';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+  label: string;
+}
+
+const { lang, label } = Astro.props;
+const { choose, downloadPdf, focuses } = resumes[lang];
+---
+
+<details data-resume-menu>
+  <summary class="button download">
+    {label}
+    <span class="button-icon"><Icon name="download" /></span>
+  </summary>
+  <div class="panel">
+    <p>{choose}</p>
+    <ul>
+      {
+        focusIds.map((id) => (
+          <li>
+            <a class="open" href={resumePath(lang, id)}>
+              {focuses[id].name}
+              <span>{focuses[id].tools}</span>
+            </a>
+            <a class="pdf" href={pdfPath(lang, id)} download aria-label={downloadPdf.replace('{name}', focuses[id].name)}>
+              PDF
+              <Icon name="download" size={13} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</details>
+
+<script>
+  import { closingMenu } from '../lib/closing-menu';
+
+  document.querySelectorAll<HTMLDetailsElement>('[data-resume-menu]').forEach(closingMenu);
+</script>
+
+<style>
+  details {
+    position: relative;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 5;
+    width: min(400px, calc(100vw - 36px));
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 30px 60px -20px var(--shadow);
+  }
+
+  p {
+    padding: 8px 12px 6px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  li {
+    display: flex;
+    align-items: stretch;
+    border-radius: 11px;
+  }
+
+  li:hover {
+    background: color-mix(in srgb, var(--line) 60%, transparent);
+  }
+
+  .open {
+    flex: 1;
+    display: grid;
+    align-content: center;
+    min-height: 54px;
+    padding: 8px 12px;
+    border-radius: 11px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .open span {
+    color: var(--muted);
+    font: 400 13px/1.4 var(--mono);
+  }
+
+  .pdf {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 14px;
+    border-radius: 11px;
+    color: var(--accent);
+    font: 500 13px var(--mono);
+  }
+
+  .pdf:hover {
+    background: var(--line);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [open] .panel {
+      animation: open 0.2s var(--ease-out);
+      transform-origin: 90px 0;
+    }
+  }
+
+  @keyframes open {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+</style>

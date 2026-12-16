@@ -25,7 +25,7 @@ export const en: Content = {
     role: 'Full-stack software engineer',
     intro:
       'I turn requests into <strong>software in production</strong>. I work from the database to the interface, with <strong>AI in the process</strong> and my own review on every delivery.',
-    resume: { label: 'Download résumé', href: '/cv/Willian_Giacomelli_Resume_EN.pdf' },
+    resume: 'Download résumé',
     about: 'About me',
     email: 'Email',
     tabsLabel: 'How I work, in three files',
@@ -100,7 +100,7 @@ export const en: Content = {
           { label: 'Maintenance', text: 'I fix defects and optimize the system to keep it available.' },
           { label: 'Team', text: 'I work in Scrum, with refinements, reviews and retrospectives.' },
         ],
-        stack: ['Angular', '.NET Core', 'ASP.NET', 'EF Core', 'Node.js', 'Laravel', 'Redis', 'Meilisearch', 'Hangfire', 'Docker', 'AWS S3', 'GitHub CI/CD'],
+        stack: ['Angular', '.NET Core', 'ASP.NET', 'EF Core', 'Node.js', 'Laravel', 'Redis', 'Meilisearch', 'Hangfire', 'Docker', 'Azure DevOps', 'AWS S3', 'GitHub CI/CD'],
       },
       {
         id: 'kedalion',
@@ -176,7 +176,37 @@ export const en: Content = {
   },
   projects: {
     title: 'Projects',
+    portal: {
+      greeting: 'Hello, Willian',
+      modulesTitle: 'Modules',
+      modules: [
+        { label: 'Career', text: 'Careers and employees' },
+        { label: 'Personnel', text: 'Payslips and benefits' },
+        { label: 'Profile', text: 'Profile and account' },
+      ],
+      tasks: [
+        { icon: 'chat', label: 'Feedback', text: 'For employees' },
+        { icon: 'clipboard', label: 'Reviews', text: 'Performance and 360' },
+        { icon: 'person', label: 'My profile' },
+        { icon: 'document', label: 'Résumé' },
+        { icon: 'briefcase', label: 'Jobs' },
+        { icon: 'lock', label: 'Permissions' },
+      ],
+    },
     items: [
+      {
+        id: 'sevenYou',
+        name: '7You',
+        role: 'Full-stack developer at IATec',
+        summary: "IATec's HR portal, with more than 50,000 users across Latin America. It is where I work today, as part of a team.",
+        points: [
+          'Employee feedback, performance reviews and 360 reviews, in Angular and .NET.',
+          'Hangfire jobs, event publishing and query optimization.',
+        ],
+        imageAlt: 'Illustration of the 7You home page, with feedback and reviews highlighted',
+        cta: { label: 'Open the portal', href: 'https://7you.app' },
+        ctaNote: 'Login required',
+      },
       {
         id: 'nutrigenai',
         name: 'NutrigenAI',

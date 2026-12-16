@@ -1,14 +1,16 @@
 ---
 import type { Content } from '../content/types';
-import { site } from '../site';
+import { site, type Lang } from '../site';
 import Editor from './Editor.astro';
 import Icon from './Icon.astro';
+import ResumeMenu from './ResumeMenu.astro';
 
 interface Props {
+  lang: Lang;
   hero: Content['hero'];
 }
 
-const { hero } = Astro.props;
+const { lang, hero } = Astro.props;
 ---
 
 <section class="container hero">
@@ -17,10 +19,7 @@ const { hero } = Astro.props;
     <p class="headline enter" style="--step:1">{hero.role}</p>
     <p class="intro enter" style="--step:1" set:html={hero.intro} />
     <div class="row enter" style="--step:2">
-      <a class="button download" href={hero.resume.href} download>
-        {hero.resume.label}
-        <span class="button-icon"><Icon name="download" /></span>
-      </a>
+      <ResumeMenu {lang} label={hero.resume} />
       <a class="pill" href="#about">{hero.about}</a>
     </div>
     <div class="row enter" style="--step:3">
@@ -67,6 +66,12 @@ const { hero } = Astro.props;
   .intro :global(strong) {
     color: var(--text);
     font-weight: 500;
+  }
+
+  /* The open list goes over the links below it. */
+  .row:has(> [open]) {
+    position: relative;
+    z-index: 1;
   }
 
   .row + .row {

@@ -1,0 +1,279 @@
+---
+import { content } from '../content';
+import { focuses, focusIds, pdfPath, resumePath, resumes } from '../content/resume';
+import type { FocusId } from '../content/resume/types';
+import type { Fact } from '../content/types';
+import Base from '../layouts/Base.astro';
+import { homePath, site, type Lang } from '../site';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import Icon from './Icon.astro';
+import ResumeEntry from './ResumeEntry.astro';
+
+interface Props {
+  lang: Lang;
+  focus: FocusId;
+}
+
+const { lang, focus } = Astro.props;
+const { nav, hero, experience, footer } = content[lang];
+const text = resumes[lang];
+const { name, headline, summary } = text.focuses[focus];
+const shown = focuses[focus];
+const paths = { en: resumePath('en', focus), pt: resumePath('pt', focus) };
+
+const contacts = [
+  { label: site.email, href: `mailto:${site.email}` },
+  ...[Astro.site!.href, site.linkedin, site.github].map((href) => ({
+    label: href.replace(/^https:\/\/(www\.)?|\/$/g, ''),
+    href,
+  })),
+];
+
+/** The points of an entry, in the order this résumé asks for. */
+const pick = <Point extends string>(points: Record<Point, Fact>, ids: Point[] = []) => ids.map((id) => points[id]);
+const stack = (entry: { stack: string }) => ({ label: text.headings.stack, text: entry.stack });
+---
+
+<Base {lang} {paths} title={`${site.name} | ${text.title} ${name}`} description={summary}>
+  <Header {lang} {nav} {paths} home={homePath[lang]} />
+  <main id="main" class="container">
+    <div class="tools">
+      <nav class="row" aria-label={text.choose}>
+        {
+          focusIds.map((id) => (
+            <a class="chip" href={resumePath(lang, id)} aria-current={id === focus ? 'page' : undefined}>
+              {text.focuses[id].name}
+            </a>
+          ))
+        }
+      </nav>
+      <a class="button download" href={pdfPath(lang, focus)} download>
+        {text.download}
+        <span class="button-icon"><Icon name="download" /></span>
+      </a>
+    </div>
+
+    <div class="sheet paper">
+      <header>
+        <h1>Willian Giacomelli Silva</h1>
+        <p class="headline">{headline}</p>
+        <p class="contacts">
+          {contacts.map(({ label, href }) => <a href={href}>{label}</a>)}
+          <span>{text.location}</span>
+        </p>
+      </header>
+
+      <section>
+        <h2>{text.headings.summary}</h2>
+        <p>{summary}</p>
+      </section>
+
+      <section>
+        <h2>{text.headings.skills}</h2>
+        {
+          pick(text.skills, shown.skills).map((group) => (
+            <p class="fact">
+              <strong>{group.label}:</strong> {group.text}
+            </p>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>{text.headings.experience}</h2>
+        <ResumeEntry {...text.iatec} points={pick(text.iatec.points, shown.iatec)} stack={stack(text.iatec)} />
+      </section>
+
+      <section>
+        <h2>{text.headings.products}</h2>
+        <ResumeEntry {...text.nutrigenai} points={pick(text.nutrigenai.points, shown.nutrigenai)} stack={stack(text.nutrigenai)} />
+        <ResumeEntry {...text.inovahub} points={pick(text.inovahub.points, shown.inovahub)} stack={stack(text.inovahub)} />
+        {
+          shown.kedalion && (
+            <ResumeEntry {...text.kedalion} points={pick(text.kedalion.points, shown.kedalion)} stack={stack(text.kedalion)} />
+          )
+        }
+      </section>
+
+      {
+        shown.agents && (
+          <section>
+            <h2>{text.headings.agents}</h2>
+            <p>{text.agents.summary}</p>
+            {pick(text.agents.points, shown.agents).map((point) => (
+              <p class="fact">
+                <strong>{point.label}:</strong> {point.text}
+              </p>
+            ))}
+          </section>
+        )
+      }
+
+      <section>
+        <h2>{text.headings.earlier}</h2>
+        <ResumeEntry {...text.earlier} />
+      </section>
+
+      <section>
+        <h2>{text.headings.education}</h2>
+        {
+          text.education.map(({ course, school, period }) => (
+            <p class="school">
+              <span>
+                <strong>{course}</strong> | {school}
+              </span>
+              <span class="muted">{period}</span>
+            </p>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>{text.headings.languages}</h2>
+        <p>
+          {text.languages.map(({ label, text }, index) => (
+            <Fragment>
+              {index > 0 && ' | '}
+              <strong>{label}:</strong> {text}
+            </Fragment>
+          ))}
+        </p>
+      </section>
+    </div>
+  </main>
+  <Footer {footer} role={hero.role} email={hero.email} company={experience.jobs.find(({ id }) => id === 'kedalion')?.link} />
+</Base>
+
+<style>
+  main {
+    max-width: 924px;
+    padding-block: 40px 100px;
+  }
+
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .tools nav {
+    gap: 8px;
+  }
+
+  .tools .chip {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .chip[aria-current] {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  /* Each résumé is a page, and all of them name the current focus: the highlight slides between them. */
+  :global(:root:active-view-transition-type(page)) .chip[aria-current] {
+    view-transition-name: focus;
+  }
+
+  .sheet {
+    padding: 60px 64px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  h1 {
+    font-size: 2.15em;
+    line-height: 1.15;
+  }
+
+  h2 {
+    margin: 0 0 0.6em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--line);
+    color: var(--accent);
+    font-size: 1.07em;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    break-after: avoid;
+  }
+
+  section {
+    margin-top: 1.5em;
+  }
+
+  .headline {
+    margin: 0.3em 0 0.5em;
+    font-size: 1.07em;
+    font-weight: 600;
+  }
+
+  .contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1em 1.3em;
+    color: var(--muted);
+  }
+
+  .contacts a:hover {
+    color: var(--accent);
+  }
+
+  .fact {
+    margin-top: 0.25em;
+    break-inside: avoid;
+  }
+
+  .school {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1em;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  @media (max-width: 820px) {
+    main {
+      padding-block: 24px 64px;
+    }
+
+    .sheet {
+      padding: 30px 22px;
+    }
+  }
+
+  @page {
+    size: A4;
+    margin: 13mm 15mm;
+  }
+
+  @media print {
+    main {
+      max-width: none;
+      padding: 0;
+    }
+
+    .tools {
+      display: none;
+    }
+
+    .sheet {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      font-size: 9.3pt;
+      line-height: 1.42;
+    }
+  }
+</style>

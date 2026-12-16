@@ -31,7 +31,7 @@ export interface School {
 }
 
 export interface Project {
-  id: 'nutrigenai' | 'inovahub' | 'kedalion';
+  id: 'sevenYou' | 'nutrigenai' | 'inovahub' | 'kedalion';
   name: string;
   role: string;
   summary: string;
@@ -39,7 +39,18 @@ export interface Project {
   imageAlt: string;
   phoneAlt?: string;
   cta: Link;
+  /** Short note beside the button. */
+  ctaNote?: string;
   stores?: Link[];
+}
+
+/** Texts of the 7You home drawn in its project card. */
+export interface Portal {
+  greeting: string;
+  modulesTitle: string;
+  modules: Fact[];
+  /** Tasks with a text are the ones I worked on, shown larger. */
+  tasks: { icon: 'chat' | 'clipboard' | 'person' | 'document' | 'briefcase' | 'lock'; label: string; text?: string }[];
 }
 
 export interface ContactTopic {
@@ -60,7 +71,7 @@ export interface Content {
     role: string;
     /** May contain `<strong>`. */
     intro: string;
-    resume: Link;
+    resume: string;
     about: string;
     email: string;
     tabsLabel: string;
@@ -79,7 +90,7 @@ export interface Content {
   experience: { title: string; sinceLabel: string; since: string; jobs: Job[]; educationTitle: string; schools: School[] };
   skills: { title: string; filterLabel: string; all: string; groups: Record<SkillGroupId, string> };
   method: { title: string; items: Fact[] };
-  projects: { title: string; items: Project[] };
+  projects: { title: string; portal: Portal; items: Project[] };
   contact: {
     title: string;
     intro: string;

@@ -1,19 +1,14 @@
 ---
-import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
-
 interface Props {
-  src: ImageMetadata;
-  alt: string;
   address: string;
 }
 
-const { src, alt, address } = Astro.props;
+const { address } = Astro.props;
 ---
 
 <figure class="frame">
   <figcaption aria-hidden="true"><i></i><i></i><i></i><span>{address}</span></figcaption>
-  <Image {src} {alt} widths={[480, 800, 1200]} sizes="(max-width: 820px) 110vw, 640px" />
+  <slot />
 </figure>
 
 <style>
@@ -47,7 +42,7 @@ const { src, alt, address } = Astro.props;
     font: 500 11px var(--mono);
   }
 
-  img {
+  .frame > :global(img) {
     width: 100%;
   }
 </style>

@@ -25,7 +25,7 @@ export const pt: Content = {
     role: 'Engenheiro de software full stack',
     intro:
       'Transformo pedidos em <strong>software em produção</strong>. Trabalho do banco de dados à interface, com <strong>IA no processo</strong> e revisão minha em cada entrega.',
-    resume: { label: 'Baixar currículo', href: '/cv/Willian_Giacomelli_Curriculo.pdf' },
+    resume: 'Baixar currículo',
     about: 'Sobre mim',
     email: 'E-mail',
     tabsLabel: 'Como eu trabalho, em três arquivos',
@@ -101,7 +101,7 @@ export const pt: Content = {
           { label: 'Manutenção', text: 'Corrijo falhas e otimizo o sistema para mantê-lo disponível.' },
           { label: 'Equipe', text: 'Trabalho em Scrum, com refinamentos, reviews e retrospectivas.' },
         ],
-        stack: ['Angular', '.NET Core', 'ASP.NET', 'EF Core', 'Node.js', 'Laravel', 'Redis', 'Meilisearch', 'Hangfire', 'Docker', 'AWS S3', 'GitHub CI/CD'],
+        stack: ['Angular', '.NET Core', 'ASP.NET', 'EF Core', 'Node.js', 'Laravel', 'Redis', 'Meilisearch', 'Hangfire', 'Docker', 'Azure DevOps', 'AWS S3', 'GitHub CI/CD'],
       },
       {
         id: 'kedalion',
@@ -177,7 +177,37 @@ export const pt: Content = {
   },
   projects: {
     title: 'Projetos',
+    portal: {
+      greeting: 'Olá, Willian',
+      modulesTitle: 'Módulos',
+      modules: [
+        { label: 'Career', text: 'Carreira e colaborador' },
+        { label: 'Personnel', text: 'Contracheques e benefícios' },
+        { label: 'Profile', text: 'Perfil e conta' },
+      ],
+      tasks: [
+        { icon: 'chat', label: 'Feedbacks', text: 'Para o colaborador' },
+        { icon: 'clipboard', label: 'Avaliações', text: 'Desempenho e 360' },
+        { icon: 'person', label: 'Meu perfil' },
+        { icon: 'document', label: 'Currículo' },
+        { icon: 'briefcase', label: 'Vagas' },
+        { icon: 'lock', label: 'Permissões' },
+      ],
+    },
     items: [
+      {
+        id: 'sevenYou',
+        name: '7You',
+        role: 'Desenvolvedor full stack na IATec',
+        summary: 'Portal de RH da IATec, com mais de 50\u00a0mil usuários na América Latina. É onde trabalho hoje, em equipe.',
+        points: [
+          'Feedback para o colaborador, avaliação de desempenho e avaliação\u00a0360, em Angular e .NET.',
+          'Jobs com Hangfire, publicação de eventos e otimização de consultas.',
+        ],
+        imageAlt: 'Ilustração da página inicial do 7You, com feedbacks e avaliações em destaque',
+        cta: { label: 'Abrir o portal', href: 'https://7you.app' },
+        ctaNote: 'Pede login',
+      },
       {
         id: 'nutrigenai',
         name: 'NutrigenAI',
