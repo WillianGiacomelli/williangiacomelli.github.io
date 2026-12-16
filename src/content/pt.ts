@@ -1,0 +1,245 @@
+import type { Content } from './types.ts';
+
+export const pt: Content = {
+  meta: {
+    title: 'Willian Giacomelli | Engenheiro de software full stack',
+    description:
+      'Engenheiro de software full stack na IATec, com .NET, Node.js, Angular e React. Fundador da Kedalion Tech e criador do NutrigenAI e da InovaHub 3D.',
+    ogAlt: 'Willian Giacomelli, engenheiro de software full stack',
+  },
+  nav: {
+    menu: 'Menu',
+    language: 'Idioma',
+    lightTheme: 'Tema claro',
+    skip: 'Ir para o conteúdo',
+    items: [
+      { id: 'about', label: 'Sobre' },
+      { id: 'experience', label: 'Experiência' },
+      { id: 'skills', label: 'Competências' },
+      { id: 'method', label: 'Como trabalho' },
+      { id: 'projects', label: 'Projetos' },
+      { id: 'contact', label: 'Contato' },
+    ],
+  },
+  hero: {
+    role: 'Engenheiro de software full stack',
+    intro:
+      'Transformo pedidos em <strong>software em produção</strong>. Trabalho do banco de dados à interface, com <strong>IA no processo</strong> e revisão minha em cada entrega.',
+    resume: { label: 'Baixar currículo', href: '/cv/Willian_Giacomelli_Curriculo.pdf' },
+    about: 'Sobre mim',
+    email: 'E-mail',
+    tabsLabel: 'Como eu trabalho, em três arquivos',
+    code: {
+      file: 'Entrega.cs',
+      comment: '// Todo pedido segue o mesmo caminho',
+      method: 'Entregar',
+      type: 'Pedido',
+      argument: 'pedido',
+      steps: [
+        { result: 'plano', call: 'Especificar', argument: 'pedido' },
+        { result: 'codigo', call: 'Desenvolver', argument: 'plano' },
+        { call: 'Testar', argument: 'codigo' },
+        { call: 'Revisar', argument: 'codigo' },
+        { call: 'Publicar', argument: 'codigo' },
+      ],
+    },
+    agents: {
+      file: 'agentes.md',
+      steps: [
+        { who: 'Eu', what: 'Especifico e defino o critério de pronto', me: true },
+        { who: 'Agente', what: 'Escreve o código com as regras do repositório' },
+        { who: 'Agente', what: 'Roda os testes automatizados' },
+        { who: 'Outro agente', what: 'Confere a entrega contra o plano' },
+        { who: 'Eu', what: 'Reviso e publico', me: true },
+      ],
+    },
+    profile: {
+      file: 'willian.json',
+      entries: [
+        ['cargo', 'Engenheiro full stack'],
+        ['empresa', 'IATec'],
+        ['desde', 2024],
+        ['front', ['Angular', 'React']],
+        ['back', ['.NET', 'Node.js', 'Laravel']],
+        ['ia', ['RAG', 'MCP', 'agentes']],
+        ['idiomas', ['português', 'inglês']],
+        ['fundador', 'Kedalion Tech'],
+      ],
+    },
+  },
+  about: {
+    title: 'Sobre mim',
+    photoAlt: 'Willian Giacomelli, de braços cruzados e camisa polo preta',
+    lead: 'Sou o Willian, engenheiro de software full stack. Trabalho na IATec desde 2024, no front-end e no back-end de sistemas de RH usados por mais de 50\u00a0mil pessoas na América Latina.',
+    paragraphs: [
+      'Comecei no curso técnico da ETEC, em 2018. Depois, cursei quatro anos de Engenharia de Computação na UTFPR, onde desenvolvi projetos web na empresa júnior de software. Concluí a graduação em ADS na Infnet.',
+      'Hoje a IA faz parte de como entrego. Eu escrevo a especificação, agentes executam com regras e testes, e eu reviso antes de publicar. Nos meus projetos, ela também está dentro do produto, com busca vetorial, tool calling e servidores MCP.',
+    ],
+    facts: [
+      { label: 'Hoje', text: 'IATec, desde março de 2024' },
+      { label: 'Minha empresa', text: 'Fundador da Kedalion Tech' },
+      { label: 'Foco', text: 'Entregas full stack, com IA no processo' },
+      { label: 'Formação', text: 'ADS na Infnet, quatro anos de Engenharia de Computação na UTFPR' },
+      { label: 'Idiomas', text: 'Português nativo e inglês avançado' },
+      { label: 'Onde estou', text: 'Hortolândia, SP. Trabalho remoto' },
+    ],
+  },
+  experience: {
+    title: 'Experiência',
+    sinceLabel: 'Em desenvolvimento de software',
+    since: 'desde 2021',
+    jobs: [
+      {
+        id: 'iatec',
+        company: 'IATec',
+        period: 'Mar. 2024 a hoje',
+        role: 'Desenvolvedor de software full stack, remoto',
+        summary:
+          'Desenvolvo e mantenho o front-end e o back-end de sistemas de RH usados por mais de 50\u00a0mil pessoas na América Latina.',
+        highlights: [
+          { label: 'Funcionalidades', text: 'Entrego novas funcionalidades no front-end e no back-end.' },
+          { label: 'Manutenção', text: 'Corrijo falhas e otimizo o sistema para mantê-lo disponível.' },
+          { label: 'Equipe', text: 'Trabalho em Scrum, com refinamentos, reviews e retrospectivas.' },
+        ],
+        stack: ['Angular', '.NET Core', 'ASP.NET', 'EF Core', 'Node.js', 'Laravel', 'Redis', 'Meilisearch', 'Hangfire', 'Docker', 'AWS S3', 'GitHub CI/CD'],
+      },
+      {
+        id: 'kedalion',
+        company: 'Kedalion Tech',
+        period: '2026 a hoje',
+        note: 'Empresa própria',
+        role: 'Fundador e engenheiro de software',
+        summary: 'Criei a Kedalion Tech, minha empresa de sistemas sob medida, automações e agentes de IA.',
+        highlights: [
+          { label: 'Marca', text: 'Criei a identidade e o design system da empresa.' },
+          { label: 'Site', text: 'Desenvolvi em português, inglês e espanhol.' },
+          { label: 'Labs', text: 'Criei ferramentas gratuitas de QR Code e Pix.' },
+        ],
+        stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Playwright'],
+        link: { label: 'kedalion.tech', href: 'https://kedalion.tech' },
+      },
+      {
+        id: 'unect',
+        company: 'UNECT Jr.',
+        period: '2021 a 2023',
+        note: 'Empresa júnior',
+        role: 'Desenvolvedor full stack e assessor de marketing, híbrido',
+        summary:
+          'Empresa júnior de software da UTFPR. Desenvolvi projetos web sob demanda em equipe Scrum e cuidei de marketing e identidade visual.',
+      },
+    ],
+    educationTitle: 'Formação',
+    schools: [
+      {
+        name: 'Infnet',
+        period: '2024 a 2026',
+        course: 'Análise e Desenvolvimento de Sistemas',
+        note: 'Graduação concluída em dezembro de 2026.',
+      },
+      {
+        name: 'UTFPR',
+        period: '2020 a 2024',
+        course: 'Engenharia de Computação',
+        note: 'Quatro anos de curso em universidade federal. A graduação eu concluí em ADS, na Infnet.',
+      },
+      {
+        name: 'ETEC',
+        period: '2018 a 2019',
+        course: 'Técnico em Informática para Internet',
+        note: 'Curso técnico de dois anos, o primeiro que fiz na área.',
+      },
+    ],
+  },
+  skills: {
+    title: 'Competências',
+    filterLabel: 'Onde usei',
+    all: 'Todas',
+    groups: {
+      backend: 'Back-end',
+      frontend: 'Front-end e mobile',
+      data: 'Dados e filas',
+      infra: 'Infraestrutura e testes',
+      ai: 'IA em produto',
+    },
+  },
+  method: {
+    title: 'Como trabalho',
+    items: [
+      { label: 'Arquitetura', text: 'Separo regra de negócio, dados e interface, com DDD, Clean Architecture e SOLID.' },
+      { label: 'Testes', text: 'Escrevo testes automatizados com Jest e Playwright.' },
+      { label: 'Entrega', text: 'Publico com Docker, GitHub Actions e CI/CD.' },
+      { label: 'Equipe', text: 'Na IATec, trabalho em Scrum. Participo de refinamentos, reviews e retrospectivas.' },
+      {
+        label: 'IA no desenvolvimento',
+        text: 'Uso Claude Code e Codex com regras no repositório, testes e um agente separado que confere a entrega. Eu reviso antes de publicar.',
+      },
+    ],
+  },
+  projects: {
+    title: 'Projetos',
+    items: [
+      {
+        id: 'nutrigenai',
+        name: 'NutrigenAI',
+        role: 'Criador e único desenvolvedor',
+        summary: 'Aplicativo de nutrição com IA, na App Store, no Google Play e na web.',
+        points: [
+          'Busca vetorial em Qdrant sobre as tabelas brasileiras de alimentos TACO e TBCA.',
+          'Aurora, assistente que altera a dieta por conversa e reconhece refeições por foto.',
+        ],
+        imageAlt: 'Site do NutrigenAI',
+        phoneAlt: 'Conversa com a Aurora, assistente do NutrigenAI',
+        cta: { label: 'Abrir o site', href: 'https://nutrigenai.com.br' },
+        stores: [
+          { label: 'App Store', href: 'https://apps.apple.com/br/app/nutrigenai/id6767260686' },
+          { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.nutrigenai.app' },
+        ],
+      },
+      {
+        id: 'inovahub',
+        name: 'InovaHub 3D',
+        role: 'Criador e único desenvolvedor',
+        summary: 'Loja virtual e sistema de gestão para impressão 3D.',
+        points: [
+          'Dois servidores MCP: um consulta catálogo e pedidos, outro opera programas de fatiamento 3D.',
+          'Luma, assistente da loja que busca e compara produtos com dados do catálogo.',
+        ],
+        imageAlt: 'Catálogo da loja InovaHub 3D',
+        cta: { label: 'Abrir a loja', href: 'https://inovahub3d.com.br' },
+      },
+      {
+        id: 'kedalion',
+        name: 'Kedalion Tech',
+        role: 'Fundador',
+        summary: 'O site e as ferramentas da minha empresa. Criei a marca, o design system e o código.',
+        points: [
+          'Site em Next.js, com versões em português, inglês e espanhol.',
+          'Labs, com gerador de QR Code e de QR Code Pix.',
+        ],
+        imageAlt: 'Site da Kedalion Tech',
+        cta: { label: 'Abrir o site', href: 'https://kedalion.tech' },
+      },
+    ],
+  },
+  contact: {
+    title: 'Vamos conversar',
+    intro: 'Escreva aqui e a mensagem abre pronta no WhatsApp. Você confere antes de enviar.',
+    introEmail: 'Escreva aqui e a mensagem abre pronta no seu e-mail. Você confere antes de enviar.',
+    email: 'E-mail',
+    topicLabel: 'Sobre o que é?',
+    topics: [
+      { label: 'Vaga', sentence: 'Quero falar sobre uma vaga.' },
+      { label: 'Projeto', sentence: 'Quero falar sobre um projeto.' },
+      { label: 'Outro assunto', sentence: 'Vi seu portfólio e quero conversar.' },
+    ],
+    name: 'Seu nome',
+    body: 'Mensagem',
+    preview: 'Como a mensagem chega',
+    sendWhatsapp: 'Enviar no WhatsApp',
+    sendEmail: 'Enviar por e-mail',
+    newTab: 'abre em nova aba',
+    message: { greeting: 'Olá, Willian!', introduction: 'Sou {name}.', emailSubject: 'Contato pelo portfólio' },
+  },
+  footer: { links: 'Perfis e contato', builtWith: 'Feito com Astro e TypeScript', rights: 'Todos os direitos reservados' },
+  notFound: { title: 'Página não encontrada', text: 'O endereço mudou ou não existe.', back: 'Ir para o início' },
+};

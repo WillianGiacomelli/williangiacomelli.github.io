@@ -1,0 +1,117 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import geistMono from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url';
+import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import { homePath, htmlLang, site, type Lang } from '../site';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  ogAlt?: string;
+  /** Pages without a translation or search value, such as the 404. */
+  standalone?: boolean;
+}
+
+const { lang, title, description, ogAlt = title, standalone = false } = Astro.props;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: absolute('/'),
+  image: absolute('/og/en.jpg'),
+  jobTitle: lang === 'pt' ? 'Engenheiro de software full stack' : 'Full-stack software engineer',
+  worksFor: [
+    { '@type': 'Organization', name: 'IATec' },
+    { '@type': 'Organization', name: 'Kedalion Tech', url: 'https://kedalion.tech', founder: { '@type': 'Person', name: site.name } },
+  ],
+  alumniOf: ['Infnet', 'ETEC'].map((name) => ({ '@type': 'EducationalOrganization', name })),
+  sameAs: [site.github, site.linkedin],
+};
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0c10" />
+    <script is:inline>
+      // Runs before the first paint, so the chosen theme never flashes.
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch {}
+
+      // An address with a section opens right there, instead of scrolling from the top.
+      document.documentElement.style.scrollBehavior = 'auto';
+      addEventListener('load', () => {
+        requestAnimationFrame(() => document.documentElement.style.removeProperty('scroll-behavior'));
+      });
+
+      // Changing the language: the entrance was already seen, and the first frame is in the same section.
+      addEventListener('pagereveal', (event) => {
+        if (!event.viewTransition) return;
+        document.documentElement.dataset.fromPage = '';
+        document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      });
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geistMono} as="font" type="font/woff2" crossorigin />
+    {
+      standalone ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={absolute(homePath[lang])} />
+          <link rel="alternate" hreflang={htmlLang.en} href={absolute(homePath.en)} />
+          <link rel="alternate" hreflang={htmlLang.pt} href={absolute(homePath.pt)} />
+          <link rel="alternate" hreflang="x-default" href={absolute(homePath.en)} />
+          <link rel="sitemap" href="/sitemap-index.xml" />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content={site.name} />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={absolute(homePath[lang])} />
+          <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+          <meta property="og:image" content={absolute(`/og/${lang}.jpg`)} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={ogAlt} />
+          <meta name="twitter:card" content="summary_large_image" />
+          <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+        </>
+      )
+    }
+  </head>
+  <body id="top">
+    <slot />
+    <script>
+      import { site } from '../site';
+
+      // Analytics only counts visits to the published site, never local previews.
+      if (site.analyticsId && location.hostname === new URL(import.meta.env.SITE).hostname) {
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = `https://www.googletagmanager.com/gtag/js?id=${site.analyticsId}`;
+        document.head.append(tag);
+
+        const scope = window as unknown as { dataLayer: unknown[] };
+        scope.dataLayer = [];
+        // gtag only reads `arguments` objects, not arrays.
+        const gtag: (...args: unknown[]) => void = function () {
+          scope.dataLayer.push(arguments);
+        };
+        gtag('js', new Date());
+        gtag('config', site.analyticsId);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<button type="button" aria-label={label} title={label} aria-pressed="false" data-theme-toggle>
+  <span class="sun"><Icon name="sun" size={18} /></span>
+  <span class="moon"><Icon name="moon" size={18} /></span>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const root = document.documentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const apply = (light: boolean) => {
+    if (light) root.dataset.theme = 'light';
+    else delete root.dataset.theme;
+
+    button?.setAttribute('aria-pressed', String(light));
+    document
+      .querySelector('meta[name=theme-color]')
+      ?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
+  };
+
+  /** Opens the new theme in a circle that starts at the button. */
+  const reveal = (origin: HTMLElement, change: () => void) => {
+    if (still.matches || !CSS.supports('selector(:active-view-transition-type(theme))')) {
+      change();
+      return;
+    }
+
+    const { left, top, width, height } = origin.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.style.setProperty('--reveal-at', `${x}px ${y}px`);
+    root.style.setProperty('--reveal-radius', `${radius}px`);
+    const transition = document.startViewTransition({ update: change, types: ['theme'] });
+    // A second click skips the running reveal: the theme still changes.
+    transition.ready.catch(() => {});
+  };
+
+  apply(root.dataset.theme === 'light');
+
+  button?.addEventListener('click', () => {
+    const light = root.dataset.theme !== 'light';
+    reveal(button, () => apply(light));
+    try {
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    } catch {
+      // Storage may be blocked: the choice then lasts for this page only.
+    }
+  });
+</script>
+
+<style>
+  button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--muted);
+    transition:
+      color 0.2s,
+      border-color 0.2s;
+  }
+
+  button:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  span {
+    display: grid;
+    grid-area: 1 / 1;
+  }
+
+  /* The icon shows the theme that the click leads to. */
+  .moon,
+  :global([data-theme='light']) .sun {
+    display: none;
+  }
+
+  :global([data-theme='light']) .moon {
+    display: grid;
+  }
+
+  @media (scripting: none) {
+    button {
+      display: none;
+    }
+  }
+</style>
+
+<style is:global>
+  :root:active-view-transition-type(theme) {
+    &::view-transition {
+      pointer-events: none;
+    }
+
+    &::view-transition-old(root) {
+      animation: none;
+    }
+
+    &::view-transition-new(root) {
+      animation: theme-reveal 0.6s var(--ease-move);
+      mix-blend-mode: normal;
+    }
+
+    /* The circle already shows the final colors. */
+    & * {
+      transition: none !important;
+    }
+  }
+
+  @keyframes theme-reveal {
+    from {
+      clip-path: circle(0 at var(--reveal-at));
+    }
+
+    to {
+      clip-path: circle(var(--reveal-radius) at var(--reveal-at));
+    }
+  }
+</style>
