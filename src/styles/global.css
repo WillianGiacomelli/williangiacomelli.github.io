@@ -296,7 +296,7 @@ button {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Changing the language is the same page in other words: it fades and nothing enters again. */
+  /* Another language or another résumé is the same page in other words: it fades and nothing enters again. */
   @view-transition {
     navigation: auto;
     types: page;
@@ -308,7 +308,8 @@ button {
       animation-duration: 0.22s;
     }
 
-    &::view-transition-group(language) {
+    &::view-transition-group(language),
+    &::view-transition-group(focus) {
       animation-duration: 0.35s;
       animation-timing-function: var(--ease-move);
     }
@@ -345,6 +346,20 @@ button {
 }
 
 @media print {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background: none;
+  }
+
+  .bar,
+  .skip,
+  body > footer {
+    display: none;
+  }
+
   .reveal,
   .enter {
     animation: none;

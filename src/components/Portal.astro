@@ -1,0 +1,179 @@
+---
+import type { Portal } from '../content/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  portal: Portal;
+  alt: string;
+}
+
+const { portal, alt } = Astro.props;
+---
+
+{/* 7You is behind a login, so its home is drawn here instead of photographed. Sizes follow the width, as in an image. */}
+<div class="portal" role="img" aria-label={alt}>
+  <div class="screen" aria-hidden="true">
+    <div class="top"><b>7You</b><span class="person">WG</span></div>
+    <div class="side">
+      <span class="heading">{portal.modulesTitle}</span>
+      {
+        portal.modules.map(({ label, text }) => (
+          <span class="module">
+            <b>{label}</b>
+            {text}
+          </span>
+        ))
+      }
+    </div>
+    <div class="main">
+      <span class="greeting">{portal.greeting}</span>
+      <div class="tasks">
+        {
+          portal.tasks.map(({ icon, label, text }) => (
+            <span class:list={['task', { featured: text }]}>
+              <span class="icon"><Icon name={icon} size="1em" /></span>
+              <span><b>{label}</b>{text}</span>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .portal {
+    container-type: inline-size;
+  }
+
+  .screen {
+    display: grid;
+    grid-template-columns: 25% 1fr;
+    gap: 0 1.4em;
+    /* The card crops the right side of the window. */
+    padding: 0 13cqi 2.4em 2em;
+    background: linear-gradient(var(--portal) 11.5em, var(--bg) 0);
+    color: var(--muted);
+    font-size: 1.75cqi;
+    line-height: 1.35;
+  }
+
+  .top {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.3em 0;
+    color: var(--on-portal);
+    font-size: 1.15em;
+  }
+
+  .person {
+    display: grid;
+    place-items: center;
+    width: 2.5em;
+    height: 2.5em;
+    border-radius: 0.7em;
+    background: var(--portal-deep);
+    font-size: 0.85em;
+    font-weight: 600;
+  }
+
+  .side,
+  .tasks {
+    border: 1px solid var(--line);
+    border-radius: 0.9em;
+    background: var(--surface);
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3em;
+    padding: 1.5em;
+  }
+
+  .heading {
+    font: 500 0.85em var(--mono);
+  }
+
+  b {
+    display: block;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .top b {
+    color: inherit;
+    font-size: 1.25em;
+  }
+
+  .greeting {
+    display: block;
+    margin-bottom: 0.7em;
+    color: var(--on-portal);
+    font-size: 1.6em;
+    font-weight: 600;
+  }
+
+  .tasks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8em;
+    padding: 1.2em;
+  }
+
+  .task {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2em;
+    justify-content: space-between;
+    padding: 1em;
+    border: 1px solid var(--line);
+    border-radius: 0.8em;
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 2em;
+    height: 2em;
+    border-radius: 0.5em;
+    background: var(--bg);
+    color: var(--accent);
+    font-size: 1.1em;
+  }
+
+  .featured {
+    grid-column: span 2;
+    border-color: var(--portal);
+  }
+
+  .featured b {
+    font-size: 1.2em;
+  }
+
+  .featured .icon {
+    background: var(--portal);
+    color: var(--on-portal);
+  }
+
+  @container (max-width: 480px) {
+    .screen {
+      grid-template-columns: 1fr;
+      font-size: 2.7cqi;
+    }
+
+    .side {
+      display: none;
+    }
+
+    .tasks {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .featured {
+      grid-column: auto;
+    }
+  }
+</style>

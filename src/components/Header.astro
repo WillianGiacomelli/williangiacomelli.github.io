@@ -7,23 +7,28 @@ import ThemeToggle from './ThemeToggle.astro';
 interface Props {
   lang: Lang;
   nav: Content['nav'];
+  /** Address of this page in each language. */
+  paths?: Record<Lang, string>;
+  /** Where the sections are, when this page is not the home page. */
+  home?: string;
 }
 
-const { lang, nav } = Astro.props;
+const { lang, nav, paths = homePath, home = '' } = Astro.props;
 const languages: Lang[] = ['pt', 'en'];
 ---
 
+<a class="skip" href="#main">{nav.skip}</a>
 <header class="bar">
   <div class="container">
-    <a class="wordmark" href="#top">willian<span> giacomelli</span></a>
+    <a class="wordmark" href={home || '#top'}>willian<span> giacomelli</span></a>
     <nav class="links" aria-label={nav.menu} data-links>
-      {nav.items.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}
+      {nav.items.map(({ id, label }) => <a href={`${home}#${id}`}>{label}</a>)}
     </nav>
     <div class="side">
       <nav class="languages" aria-label={nav.language} data-languages>
         {
           languages.map((item) => (
-            <a href={homePath[item]} hreflang={htmlLang[item]} lang={htmlLang[item]} aria-current={item === lang ? 'true' : undefined}>
+            <a href={paths[item]} hreflang={htmlLang[item]} lang={htmlLang[item]} aria-current={item === lang ? 'true' : undefined}>
               {item.toUpperCase()}
             </a>
           ))
@@ -33,7 +38,7 @@ const languages: Lang[] = ['pt', 'en'];
       <details class="menu" data-menu>
         <summary aria-label={nav.menu}><Icon name="menu" size={19} /></summary>
         <nav aria-label={nav.menu}>
-          {nav.items.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}
+          {nav.items.map(({ id, label }) => <a href={`${home}#${id}`}>{label}</a>)}
         </nav>
       </details>
     </div>
@@ -41,13 +46,15 @@ const languages: Lang[] = ['pt', 'en'];
 </header>
 
 <script>
+  import { closingMenu } from '../lib/closing-menu';
   import { slidingLine } from '../lib/sliding-line';
 
   const links = document.querySelector<HTMLElement>('[data-links]');
   const languages = document.querySelectorAll<HTMLAnchorElement>('[data-languages] a');
   const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
 
-  if (links) {
+  // Only the home page has sections to follow.
+  if (links && document.querySelector('main > section[id]')) {
     const linkPadding = 14;
     const mark = slidingLine(links, linkPadding);
     const sections = document.querySelectorAll<HTMLElement>('main > section[id], body > footer');
@@ -82,23 +89,27 @@ const languages: Lang[] = ['pt', 'en'];
     sections.forEach((section) => observer.observe(section));
   }
 
-  if (menu) {
-    menu.addEventListener('click', (event) => {
-      if ((event.target as Element).closest('a')) menu.open = false;
-    });
-    document.addEventListener('click', (event) => {
-      if (!menu.contains(event.target as Node)) menu.open = false;
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && menu.open) {
-        menu.open = false;
-        menu.querySelector('summary')?.focus();
-      }
-    });
-  }
+  if (menu) closingMenu(menu);
 </script>
 
 <style>
+  .skip {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 30;
+    padding: 12px 18px;
+    border-radius: 99px;
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 600;
+    transform: translateY(-80px);
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+
   .bar {
     position: sticky;
     top: 0;

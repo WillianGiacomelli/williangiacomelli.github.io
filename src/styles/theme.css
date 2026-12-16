@@ -1,4 +1,4 @@
-/* Every color lives here. Dark is the default, `data-theme="light"` on <html> switches. */
+/* Every color lives here. Dark is the default, `data-theme="light"` on <html> switches. Paper is always light. */
 
 :root {
   color-scheme: dark;
@@ -16,6 +16,10 @@
   --teal: #2bc4cb;
   --teal-text: #5fdce1;
   --founder-tag: #0b1c29;
+
+  --portal: #1667d6;
+  --portal-deep: #0b2f69;
+  --on-portal: #fff;
 
   --field: #0b0d15;
   --field-line: #626b8c;
@@ -43,7 +47,8 @@
   --code-type: #7be3c3;
 }
 
-:root[data-theme='light'] {
+:root[data-theme='light'],
+.paper {
   color-scheme: light;
 
   --bg: #f6f7fb;

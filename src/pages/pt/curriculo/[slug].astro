@@ -1,0 +1,11 @@
+---
+import Resume from '../../../components/Resume.astro';
+import { focusIds, resumes } from '../../../content/resume';
+
+export const getStaticPaths = () =>
+  focusIds.map((focus) => ({ params: { slug: resumes.pt.focuses[focus].slug }, props: { focus } }));
+
+const { focus } = Astro.props;
+---
+
+<Resume lang="pt" {focus} />
