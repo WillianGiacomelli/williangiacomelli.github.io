@@ -1,0 +1,145 @@
+---
+import type { Content, Link } from '../content/types';
+import { whatsappUrl } from '../lib/message';
+import { site } from '../site';
+import Icon from './Icon.astro';
+
+interface Props {
+  footer: Content['footer'];
+  role: string;
+  email: string;
+  company?: Link;
+}
+
+const { footer, role, email, company } = Astro.props;
+const [firstName, lastName] = site.name.split(' ');
+const links = [
+  { label: 'GitHub', href: site.github },
+  { label: 'LinkedIn', href: site.linkedin },
+  site.whatsapp && { label: 'WhatsApp', href: whatsappUrl(site.whatsapp, '') },
+  { label: email, href: `mailto:${site.email}` },
+  company,
+].filter((link) => !!link);
+---
+
+<footer>
+  <div class="container">
+    <p class="name">{firstName} <span>{lastName}</span></p>
+    <p class="position">{role}</p>
+    <nav class="row" aria-label={footer.links}>
+      {
+        links.map(({ label, href }) => (
+          <a class="pill" href={href}>
+            {label}
+            <Icon name="arrow" size={11} />
+          </a>
+        ))
+      }
+    </nav>
+    <div class="end">
+      <p>{footer.builtWith}</p>
+      <p>© {new Date().getFullYear()} {site.name}. {footer.rights}.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding: 72px 0 44px;
+    border-top: 1px solid var(--line);
+  }
+
+  .name {
+    font: 700 88px/0.98 var(--mono);
+    letter-spacing: -0.06em;
+  }
+
+  .name span {
+    display: block;
+    margin-left: var(--indent);
+    color: color-mix(in srgb, var(--text) 52%, var(--bg));
+    --indent: 0.5em;
+  }
+
+  .position {
+    margin: 22px 0 30px;
+    color: var(--muted);
+    font: 500 16px/1.5 var(--mono);
+    letter-spacing: -0.02em;
+  }
+
+  .end {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 24px;
+    margin-top: 48px;
+    padding-top: 28px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .end::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: var(--line);
+    transform-origin: left;
+  }
+
+  /* Tied to the footer, which ends with the page: everything is in place at the last scroll. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      footer {
+        view-timeline: --footer;
+      }
+
+      .name span,
+      .end::before {
+        animation-name: indent;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --footer;
+        animation-range: entry 35% entry 95%;
+      }
+
+      .end::before {
+        animation-name: underline;
+      }
+    }
+  }
+
+  @keyframes indent {
+    from {
+      transform: translateX(calc(var(--indent) * -1));
+    }
+  }
+
+  @keyframes underline {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @media (max-width: 820px) {
+    footer {
+      padding: 52px 0 36px;
+    }
+
+    .name {
+      font-size: min(54px, 14vw);
+    }
+
+    .position {
+      margin: 16px 0 24px;
+      font-size: 15px;
+    }
+
+    .end {
+      margin-top: 36px;
+      padding-top: 22px;
+    }
+  }
+</style>

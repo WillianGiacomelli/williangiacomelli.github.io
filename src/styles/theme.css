@@ -1,0 +1,87 @@
+/* Every color lives here. Dark is the default, `data-theme="light"` on <html> switches. */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0b0c10;
+  --text: #f2f3f7;
+  --muted: #a6abbc;
+  --accent: #9db2ff;
+  --mint: #7be3c3;
+  --on-mint: #06251b;
+  --surface: #14161d;
+  --line: #262a36;
+  --shadow: #000;
+
+  --teal: #2bc4cb;
+  --teal-text: #5fdce1;
+  --founder-tag: #0b1c29;
+
+  --field: #0b0d15;
+  --field-line: #626b8c;
+  --chat: #0a1512;
+  --chat-muted: #9db8ae;
+  --bubble: #14493a;
+  --on-bubble: #eaf7f1;
+
+  --frame: #1a1d26;
+  --frame-line: #2c3140;
+  --frame-dot: #474d5e;
+
+  --editor: #0e1124;
+  --editor-bar: #0a0c1a;
+  --editor-line: #2a3050;
+  --editor-text: #e3e7f7;
+  --editor-muted: #97a0c4;
+  --editor-active: #26315f;
+  --editor-card: #12152a;
+  --editor-badge: #232a4b;
+  --on-editor-badge: #c7d1f5;
+  --code-comment: #8089ae;
+  --code-keyword: #ff9db0;
+  --code-call: #9db2ff;
+  --code-type: #7be3c3;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f6f7fb;
+  --text: #11131c;
+  --muted: #545b70;
+  --accent: #3d53d6;
+  --mint: #08765a;
+  --on-mint: #fff;
+  --surface: #fff;
+  --line: #dce0eb;
+  --shadow: #5f6b9c73;
+
+  --teal: #1ba6b0;
+  --teal-text: #086872;
+  --founder-tag: #d3eaef;
+
+  --field: #fff;
+  --field-line: #7b849f;
+  --chat: #e6f2ec;
+  --chat-muted: #47665b;
+  --bubble: #c4ecd4;
+  --on-bubble: #0c2c20;
+
+  --frame: #eceff6;
+  --frame-line: #cfd5e4;
+  --frame-dot: #b3bace;
+
+  --editor: #fff;
+  --editor-bar: #edf0f9;
+  --editor-line: #d4daec;
+  --editor-text: #232842;
+  --editor-muted: #596182;
+  --editor-active: #e3e8ff;
+  --editor-card: #f6f7fd;
+  --editor-badge: #e1e6f8;
+  --on-editor-badge: #39426a;
+  --code-comment: #636b8b;
+  --code-keyword: #b3225c;
+  --code-call: #3449c9;
+  --code-type: #08765a;
+}

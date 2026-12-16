@@ -1,0 +1,276 @@
+---
+import type { Content } from '../content/types';
+import { homePath, htmlLang, type Lang } from '../site';
+import Icon from './Icon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  lang: Lang;
+  nav: Content['nav'];
+}
+
+const { lang, nav } = Astro.props;
+const languages: Lang[] = ['pt', 'en'];
+---
+
+<header class="bar">
+  <div class="container">
+    <a class="wordmark" href="#top">willian<span> giacomelli</span></a>
+    <nav class="links" aria-label={nav.menu} data-links>
+      {nav.items.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+    <div class="side">
+      <nav class="languages" aria-label={nav.language} data-languages>
+        {
+          languages.map((item) => (
+            <a href={homePath[item]} hreflang={htmlLang[item]} lang={htmlLang[item]} aria-current={item === lang ? 'true' : undefined}>
+              {item.toUpperCase()}
+            </a>
+          ))
+        }
+      </nav>
+      <ThemeToggle label={nav.lightTheme} />
+      <details class="menu" data-menu>
+        <summary aria-label={nav.menu}><Icon name="menu" size={19} /></summary>
+        <nav aria-label={nav.menu}>
+          {nav.items.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { slidingLine } from '../lib/sliding-line';
+
+  const links = document.querySelector<HTMLElement>('[data-links]');
+  const languages = document.querySelectorAll<HTMLAnchorElement>('[data-languages] a');
+  const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
+
+  if (links) {
+    const linkPadding = 14;
+    const mark = slidingLine(links, linkPadding);
+    const sections = document.querySelectorAll<HTMLElement>('main > section[id], body > footer');
+    let current: Element | undefined;
+
+    const setCurrent = (section: Element | undefined) => {
+      current = section;
+      // The footer repeats the contact links, so it counts as the contact section.
+      const id = section && (section.id || 'contact');
+      document.querySelectorAll('[data-links] a, [data-menu] a').forEach((link) => {
+        if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      mark(links.querySelector<HTMLElement>('[aria-current]') ?? undefined);
+      // Changing the language keeps the visitor in the same section.
+      languages.forEach((link) => (link.hash = id ?? ''));
+    };
+
+    // The current section is the one crossing a line at 40% of the window.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        let next = current;
+        // In order, because a quick jump delivers several changes at once. At the top nothing is current.
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting) next = target;
+          else if (target === next) next = undefined;
+        }
+        if (next !== current) setCurrent(next);
+      },
+      { rootMargin: '-40% 0px -60%' },
+    );
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  if (menu) {
+    menu.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) menu.open = false;
+    });
+    document.addEventListener('click', (event) => {
+      if (!menu.contains(event.target as Node)) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+  }
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 68px;
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font: 700 15px var(--mono);
+    letter-spacing: -0.03em;
+    white-space: pre;
+  }
+
+  .links {
+    position: relative;
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    gap: 6px;
+  }
+
+  .links :global(.sliding-line) {
+    bottom: -1px;
+  }
+
+  .links a {
+    padding: 10px 14px;
+    border-radius: 99px;
+    color: var(--muted);
+    font-size: 15px;
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+
+  .links a:hover {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .links a[aria-current] {
+    color: var(--text);
+  }
+
+  .side {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .languages {
+    display: flex;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    font: 500 13px var(--mono);
+  }
+
+  .languages a {
+    display: grid;
+    place-items: center;
+    min-width: 38px;
+    min-height: 36px;
+    border-radius: 99px;
+    color: var(--muted);
+  }
+
+  .languages a:hover {
+    color: var(--text);
+  }
+
+  .languages a[aria-current] {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  /* Both pages name their current language, so the highlight slides from one to the other. */
+  :global(:root:active-view-transition-type(page)) .languages a[aria-current] {
+    view-transition-name: language;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu[open] summary {
+    border-color: var(--accent);
+  }
+
+  .menu nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 18px;
+    display: grid;
+    width: min(260px, calc(100vw - 36px));
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 30px 60px -20px var(--shadow);
+  }
+
+  .menu nav a {
+    padding: 12px 14px;
+    border-radius: 11px;
+    font-size: 17px;
+  }
+
+  .menu nav a:hover {
+    background: var(--line);
+  }
+
+  .menu nav a[aria-current] {
+    color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .menu[open] nav {
+      animation: menu 0.2s var(--ease-out);
+      transform-origin: top right;
+    }
+  }
+
+  @keyframes menu {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .links {
+      display: none;
+    }
+
+    .menu {
+      display: block;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .wordmark span {
+      display: none;
+    }
+  }
+</style>

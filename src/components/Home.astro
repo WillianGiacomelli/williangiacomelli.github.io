@@ -1,0 +1,55 @@
+---
+import { content } from '../content';
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../site';
+import About from './About.astro';
+import Contact from './Contact.astro';
+import Experience from './Experience.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Method from './Method.astro';
+import Projects from './Projects.astro';
+import Skills from './Skills.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { meta, nav, hero, about, experience, skills, method, projects, contact, footer } = content[lang];
+---
+
+<Base {lang} title={meta.title} description={meta.description} ogAlt={meta.ogAlt}>
+  <a class="skip" href="#main">{nav.skip}</a>
+  <Header {lang} {nav} />
+  <main id="main">
+    <Hero {hero} />
+    <About {about} />
+    <Experience {lang} {experience} />
+    <Skills {skills} />
+    <Method {method} />
+    <Projects {lang} {projects} />
+    <Contact {contact} />
+  </main>
+  <Footer {footer} role={hero.role} email={hero.email} company={experience.jobs.find(({ id }) => id === 'kedalion')?.link} />
+</Base>
+
+<style>
+  .skip {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 30;
+    padding: 12px 18px;
+    border-radius: 99px;
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 600;
+    transform: translateY(-80px);
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+</style>

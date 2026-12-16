@@ -1,0 +1,44 @@
+---
+import { content } from '../content';
+import Base from '../layouts/Base.astro';
+import { homePath, htmlLang, type Lang } from '../site';
+
+const languages: Lang[] = ['en', 'pt'];
+const { title, text } = content.en.notFound;
+---
+
+<Base lang="en" {title} description={text} standalone>
+  <main class="container">
+    {
+      languages.map((lang) => (
+        <section lang={htmlLang[lang]}>
+          <h1>{content[lang].notFound.title}</h1>
+          <p class="muted">{content[lang].notFound.text}</p>
+          <a class="pill" href={homePath[lang]}>
+            {content[lang].notFound.back}
+          </a>
+        </section>
+      ))
+    }
+  </main>
+</Base>
+
+<style>
+  main {
+    display: grid;
+    align-content: center;
+    gap: 56px;
+    min-height: 100vh;
+    padding-block: 60px;
+  }
+
+  h1 {
+    font-size: clamp(30px, 6vw, 48px);
+    line-height: 1.1;
+  }
+
+  p {
+    margin: 14px 0 22px;
+    font-size: 18px;
+  }
+</style>
